@@ -10,6 +10,8 @@ function MoviesList() {
     const [sortOrder, setSortOrder] = useState("asc");
     const [currentPage, setCurrentPage] = useState(1);
 
+    const [search, setSearch] = useState("");
+
     const moviesPerPage = 6;
 
     useEffect(() => {
@@ -34,8 +36,11 @@ function MoviesList() {
     if (error) {
         return <p>{error}</p>;
     }
+    const filteredMovies = movies.filter((movie) =>
+        movie.title.toLowerCase().includes(search.toLowerCase())
+    );
 
-    const sortedMovies = [...movies].sort((a, b) => {
+    const sortedMovies = [...filteredMovies].sort((a, b) => {
         return sortOrder === "asc"
             ? Number(a.release_date) - Number(b.release_date)
             : Number(b.release_date) - Number(a.release_date);
@@ -46,13 +51,25 @@ function MoviesList() {
 
     const currentMovies = sortedMovies.slice(indexOfFirstMovie, indexOfLastMovie);
 
-    const totalPages = Math.ceil(movies.length / moviesPerPage);
+    const totalPages = Math.ceil(sortedMovies.length / moviesPerPage);
 
     return (
         <main>
             <h1>Les films du Studio Ghibli</h1>
 
             <p>{movies.length} films disponibles</p>
+
+            <label htmlFor="search">Rechercher un film :</label>
+            <input
+                id="search"
+                type="text"
+                placeholder="Ex. : Totoro"
+                value={search}
+                onChange={(e) => {
+                    setSearch(e.target.value);
+                    setCurrentPage(1);
+                }}
+            />
 
             <label htmlFor="sort">Trier par année :</label>
 
@@ -68,11 +85,15 @@ function MoviesList() {
                 <option value="desc">Du plus récent au plus ancien</option>
             </select>
 
-            <div className="movies-list">
-                {currentMovies.map((movie) => (
-                    <MovieCard key={movie.id} movie={movie} />
-                ))}
-            </div>
+            {currentMovies.length > 0 ? (
+                <div className="movies-list">
+                    {currentMovies.map((movie) => (
+                        <MovieCard key={movie.id} movie={movie} />
+                    ))}
+                </div>
+            ) : (
+                <p>Aucun film trouvé.</p>
+            )}
 
             <div className="pagination">
                 <button
