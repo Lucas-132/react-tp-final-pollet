@@ -209,6 +209,15 @@
   border-radius: 6px;
 }
 
+.movie-banner {
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  display: block;
+  margin: 20px 0;
+  border-radius: 8px;
+}
+
 .characters-list {
   display: flex;
   flex-wrap: wrap;
