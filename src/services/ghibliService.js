@@ -29,3 +29,13 @@ export async function getPeople() {
 
     return await response.json();
 }
+
+export async function getLocations() {
+    const response = await fetch(`${API_URL}/locations`);
+
+    if (!response.ok) {
+        throw new Error("Impossible de récupérer les lieux.");
+    }
+
+    return await response.json();
+}

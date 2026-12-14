@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import MoviesList from "./pages/movies/MoviesList";
 import MovieDetail from "./pages/movies/MovieDetail";
 import CharactersList from "./pages/characters/CharactersList";
+import LocationsList from "./pages/locations/LocationsList";
 
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
@@ -33,10 +34,7 @@ function App() {
 
         <Route path="/characters" element={<CharactersList />} />
 
-        <Route
-          path="/locations"
-          element={<PlaceholderPage title="Lieux" />}
-        />
+        <Route path="/locations" element={<LocationsList />} />
 
         <Route path="*" element={<NotFound />} />
       </Routes>
