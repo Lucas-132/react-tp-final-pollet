@@ -1,5 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
+import MoviesList from "./pages/movies/MoviesList";
+
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
@@ -23,10 +25,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
 
-        <Route
-          path="/movies"
-          element={<PlaceholderPage title="Films" />}
-        />
+        <Route path="/movies" element={<MoviesList />} />
 
         <Route
           path="/characters"

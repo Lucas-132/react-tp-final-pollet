@@ -190,3 +190,21 @@
   padding: 20px;
   background-color: #26352c;
 }
+
+.movies-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.movie-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  width: 280px;
+}
+
+.movie-card img {
+  width: 100%;
+  border-radius: 6px;
+}
