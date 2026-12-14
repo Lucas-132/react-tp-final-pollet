@@ -182,3 +182,11 @@
     border-right-color: var(--border);
   }
 }
+
+.navbar {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 20px;
+  background-color: #26352c;
+}
