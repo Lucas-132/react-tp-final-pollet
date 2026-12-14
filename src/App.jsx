@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import MoviesList from "./pages/movies/MoviesList";
 import MovieDetail from "./pages/movies/MovieDetail";
+import CharactersList from "./pages/characters/CharactersList";
 
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
@@ -30,10 +31,7 @@ function App() {
 
         <Route path="/movies/:id" element={<MovieDetail />} />
 
-        <Route
-          path="/characters"
-          element={<PlaceholderPage title="Personnages" />}
-        />
+        <Route path="/characters" element={<CharactersList />} />
 
         <Route
           path="/locations"

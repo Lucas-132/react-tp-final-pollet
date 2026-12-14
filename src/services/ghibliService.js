@@ -19,3 +19,13 @@ export async function getFilmById(id) {
 
     return await response.json();
 }
+
+export async function getPeople() {
+    const response = await fetch(`${API_URL}/people`);
+
+    if (!response.ok) {
+        throw new Error("Impossible de récupérer les personnages.");
+    }
+
+    return await response.json();
+}
